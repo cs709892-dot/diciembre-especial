@@ -1,0 +1,665 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #102c23, #245443, #102c23);
+    color: #fff5e6;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 60px 20px 30px;
+}
+
+.subtitulo {
+    color: #e5c17c;
+    letter-spacing: 5px;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 45px;
+    color: #f5d89b;
+    margin-bottom: 15px;
+}
+
+header h2 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.dedicatoria {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 17px;
+    color: #e8e3d9;
+}
+
+/* Contador de Navidad */
+
+.contador {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #d4af67;
+    border-radius: 15px;
+    max-width: 450px;
+    padding: 20px;
+    margin: 20px auto 35px;
+    color: #f5d89b;
+    font-size: 20px;
+}
+
+/* Calendario */
+
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    max-width: 950px;
+    padding: 20px;
+    margin: auto;
+}
+
+.puerta {
+    position: relative;
+    min-height: 135px;
+    border: 2px solid #d4af67;
+    border-radius: 15px;
+    background: #922f3c;
+    color: #fff5e6;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px #0003;
+    font-family: Georgia, serif;
+}
+
+.puerta:nth-child(3n) {
+    background: #e9d8b7;
+    color: #294b3c;
+}
+
+.puerta:nth-child(3n + 1) {
+    background: #35634f;
+}
+
+.puerta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px #d4af6740;
+}
+
+.numero {
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.icono {
+    font-size: 23px;
+}
+
+.puerta.bloqueada {
+    opacity: 0.7;
+}
+
+.puerta.disponible {
+    box-shadow: 0 0 20px #e5c17c80;
+    animation: brillo 2s infinite;
+}
+
+@keyframes brillo {
+    50% {
+        box-shadow: 0 0 30px #e5c17c;
+    }
+}
+
+/* Ventana de las sorpresas */
+
+.ventana {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.ventana.activa {
+    display: flex;
+}
+
+.contenido {
+    background: #fff5e6;
+    color: #344b3d;
+    border: 3px solid #d4af67;
+    border-radius: 25px;
+    padding: 45px 30px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: aparecer 0.4s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cerrar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    color: #922f3c;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#numeroDia {
+    color: #922f3c;
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+#tituloDia {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+#mensajeDia {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+#sorpresa img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+#sorpresa a {
+    display: inline-block;
+    background: #922f3c;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.corazon {
+    display: block;
+    font-size: 35px;
+    margin-top: 25px;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Nieve animada */
+
+.nieve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.copo {
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Pie de página */
+
+footer {
+    padding: 40px 20px;
+    color: #e5c17c;
+    line-height: 2;
+    font-size: 15px;
+}
+
+/* Diseño para celulares */
+
+@media (max-width: 768px) {
+    .calendario {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .puerta {
+        min-height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    header {
+        padding-top: 35px;
+    }
+
+    .contador {
+        margin: 20px;
+    }
+
+    .numero {
+        font-size: 30px;
+    }
+
+    .contenido {
+        padding: 40px 20px;
+    }
+}
+
+
+
+/* Nuevo diseño de regalos navideños */
+
+.calendario {
+    gap: 30px 20px;
+    padding-top: 35px;
+}
+
+.puerta {
+    min-height: 165px;
+    border-radius: 12px;
+    border: 2px solid #d4af67;
+    overflow: visible;
+    position: relative;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            transparent 43%,
+            #d4af67 43%,
+            #f5d89b 50%,
+            #d4af67 57%,
+            transparent 57%
+        ),
+        linear-gradient(
+            transparent 25%,
+            #d4af67 25%,
+            #f5d89b 29%,
+            #d4af67 33%,
+            transparent 33%
+        ),
+        radial-gradient(
+            circle,
+            #ffffff35 2px,
+            transparent 3px
+        );
+
+    background-size: auto, auto, 22px 22px;
+    box-shadow: 0 8px 15px #0005;
+}
+
+/* Lazo del regalo */
+
+.puerta::before {
+    content: "🎀";
+    position: absolute;
+    top: -27px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 45px;
+    filter: drop-shadow(0 3px 3px #0005);
+}
+
+/* Colores diferentes */
+
+.puerta:nth-child(4n + 1) {
+    background-color: #a82e43;
+}
+
+.puerta:nth-child(4n + 2) {
+    background-color: #376c53;
+}
+
+.puerta:nth-child(4n + 3) {
+    background-color: #e9d8b7;
+}
+
+.puerta:nth-child(4n) {
+    background-color: #792639;
+}
+
+/* Número de cada regalo */
+
+.numero {
+    background: #17392e;
+    color: #f5d89b;
+    border: 2px solid #d4af67;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-top: 30px;
+    box-shadow: 0 4px 8px #0004;
+}
+
+/* Iconos */
+
+.icono {
+    background: #17392e;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 18px;
+}
+
+/* Regalos bloqueados */
+
+.puerta.bloqueada {
+    opacity: 0.85;
+}
+
+/* Regalo disponible */
+
+.puerta.disponible .numero {
+    background: #fff5e6;
+    color: #922f3c;
+}
+
+/* Animación del regalo */
+
+.puerta:hover {
+    transform: translateY(-10px) rotate(3deg);
+    box-shadow: 0 10px 30px #d4af6780;
+}
+
+.puerta:hover::before {
+    animation: moverLazo 0.6s infinite alternate;
+}
+
+@keyframes moverLazo {
+    from {
+        transform: translateX(-50%) rotate(-10deg);
+    }
+
+    to {
+        transform: translateX(-50%) rotate(10deg);
+    }
+}
+
+.puerta:active {
+    transform: scale(0.95);
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 480px) {
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px 12px;
+    }
+
+    .puerta {
+        min-height: 135px;
+    }
+
+    .numero {
+        width: 48px;
+        height: 48px;
+        font-size: 25px;
+    }
+
+    .puerta::before {
+        font-size: 35px;
+        top: -22px;
+    }
+
+    .icono {
+        font-size: 15px;
+    }
+}
+
+
+/* Corregir las cintas de todos los regalos */
+
+.calendario .puerta {
+    background-image:
+        linear-gradient(
+            90deg,
+            transparent 43%,
+            #d4af67 43%,
+            #f5d89b 50%,
+            #d4af67 57%,
+            transparent 57%
+        ),
+        linear-gradient(
+            transparent 25%,
+            #d4af67 25%,
+            #f5d89b 29%,
+            #d4af67 33%,
+            transparent 33%
+        ),
+        radial-gradient(
+            circle,
+            #ffffff35 2px,
+            transparent 3px
+        );
+
+    background-size: auto, auto, 22px 22px;
+}
+
+/* Colores de los regalos */
+
+.calendario .puerta:nth-child(4n + 1) {
+    background-color: #a82e43;
+}
+
+.calendario .puerta:nth-child(4n + 2) {
+    background-color: #376c53;
+}
+
+.calendario .puerta:nth-child(4n + 3) {
+    background-color: #e9d8b7;
+}
+
+.calendario .puerta:nth-child(4n) {
+    background-color: #792639;
+}
+
+
+
+
+/* Diseño de carta romántica */
+
+.ventana {
+    background: rgba(5, 20, 15, 0.85);
+    backdrop-filter: blur(7px);
+}
+
+.contenido {
+    background: linear-gradient(
+        145deg,
+        #fffaf0,
+        #f4e5cb
+    );
+
+    border: 2px solid #d4af67;
+    border-radius: 25px;
+    padding: 100px 35px 40px;
+    box-shadow: 0 0 45px #d4af6740;
+    outline: 1px solid #d4af67;
+    outline-offset: -12px;
+    animation: abrirCarta 0.7s ease;
+}
+
+/* Corazón decorativo superior */
+
+.contenido::before {
+    content: "✧  ❤️  ✧";
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 100%;
+    font-size: 35px;
+    color: #cba45c;
+}
+
+/* Decoración inferior */
+
+.contenido::after {
+    content: "✦ ─── ♡ ─── ✦";
+    display: block;
+    color: #b58b45;
+    margin-top: 20px;
+    letter-spacing: 4px;
+}
+
+/* Fecha */
+
+#numeroDia {
+    color: #a53248;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* Título de la carta */
+
+#tituloDia {
+    color: #234b3d;
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+#tituloDia::after {
+    content: "──── ♡ ────";
+    display: block;
+    color: #cba45c;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+/* Mensaje romántico */
+
+#mensajeDia {
+    color: #344b3d;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+}
+
+/* Dedicatoria inferior */
+
+.corazon::before {
+    content: "Con mucho cariño, para ti.";
+    display: block;
+    font-size: 16px;
+    font-style: italic;
+    color: #922f3c;
+    margin-bottom: 15px;
+    border-top: 1px solid #dec9a0;
+    padding-top: 20px;
+}
+
+.corazon {
+    font-size: 35px;
+    animation: none;
+}
+
+/* Botón para cerrar */
+
+.cerrar {
+    background: #922f3c;
+    color: #fff5e6;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    top: 20px;
+    right: 20px;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.cerrar:hover {
+    transform: rotate(90deg);
+    background: #641d29;
+}
+
+/* Animación al abrir la carta */
+
+@keyframes abrirCarta {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Diseño para celulares */
+
+@media (max-width: 480px) {
+
+    .contenido {
+        padding: 95px 25px 30px;
+    }
+
+    #tituloDia {
+        font-size: 25px;
+    }
+
+    #mensajeDia {
+        font-size: 17px;
+    }
+
+    .contenido::before {
+        font-size: 28px;
+    }
+}
